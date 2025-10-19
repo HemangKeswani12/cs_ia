@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financetracker.MainWindowController"
+            style="-fx-background-color: #2a2a2a;">
+
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem text="Logout" onAction="#handleLogout"/>
+                        <MenuItem text="Exit" onAction="#handleExit"/>
+                    </items>
+                </Menu>
+                <Menu text="View">
+                    <items>
+                        <MenuItem text="Dashboard" onAction="#handleDashboardButton"/>
+                        <MenuItem text="Stock Portfolio" onAction="#handleStocksButton"/>
+                        <MenuItem text="News" onAction="#handleNewsButton"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox spacing="8" style="-fx-padding: 15; -fx-background-color: #1a1a1a;" prefWidth="200">
+            <Label text="Navigation" style="-fx-text-fill: #00FF00; -fx-font-size: 18px; -fx-font-weight: bold;">
+                <padding>
+                    <Insets bottom="10"/>
+                </padding>
+            </Label>
+            <Button text="Dashboard" onAction="#handleDashboardButton" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="Stock Portfolio" onAction="#handleStocksButton" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="News" onAction="#handleNewsButton" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="Projections" onAction="#handleProjectionsButton" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="Mood Log" onAction="#handleMoodLogButton" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="Bank Holdings" onAction="#handleBankHoldingsButton" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="Settings" onAction="#handleSettingsButton" styleClass="menu-button" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #2a2a2a;">
+            <!-- Initial content will be loaded here by the controller -->
+        </StackPane>
+    </center>
+
+    <right>
+        <VBox spacing="15" style="-fx-padding: 15; -fx-background-color: #1a1a1a;" prefWidth="300">
+            <Label text="Recent History" style="-fx-text-fill: #00FF00; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            
+            <!-- Timeframe selector -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Timeframe:" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+                <ComboBox fx:id="historyTimeframeComboBox" prefWidth="150" style="-fx-font-size: 13px;"/>
+            </HBox>
+            
+            <!-- History Chart -->
+            <LineChart fx:id="historyLineChart" VBox.vgrow="ALWAYS" style="-fx-background-color: #212121; -fx-background-radius: 10;" prefHeight="400">
+                <xAxis>
+                    <CategoryAxis side="BOTTOM" style="-fx-tick-label-fill: #AAAAAA; -fx-font-size: 11px;"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis side="LEFT" style="-fx-tick-label-fill: #AAAAAA; -fx-font-size: 11px;"/>
+                </yAxis>
+            </LineChart>
+            
+            <!-- Summary stats -->
+            <VBox spacing="8" style="-fx-background-color: #212121; -fx-padding: 12; -fx-background-radius: 8;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Period Income:" style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px; -fx-min-width: 100;"/>
+                    <Label fx:id="periodIncomeLabel" text="0.00" style="-fx-text-fill: #00FF00; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Period Expenses:" style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px; -fx-min-width: 100;"/>
+                    <Label fx:id="periodExpenseLabel" text="0.00" style="-fx-text-fill: #FF5555; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Net Change:" style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px; -fx-min-width: 100;"/>
+                    <Label fx:id="periodNetLabel" text="0.00" style="-fx-text-fill: #55AAFF; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" style="-fx-background-color: #1a1a1a; -fx-padding: 20;" spacing="20">
+            <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #00FF00; -fx-border-radius: 10; -fx-border-width: 2;">
+                <Label text="Total Holdings" style="-fx-text-fill: #AAAAAA; -fx-font-size: 14px;"/>
+                <Label fx:id="holdingValueLabel" text="0.00" style="-fx-text-fill: #00FF00; -fx-font-size: 22px; -fx-font-weight: bold;">
+                    <padding>
+                        <Insets top="5"/>
+                    </padding>
+                </Label>
+            </VBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>

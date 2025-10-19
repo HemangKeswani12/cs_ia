@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15" style="-fx-background-color: #2a2a2a; -fx-padding: 20;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financetracker.DashboardController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Title -->
+    <Label text="Dashboard &amp; Transactions" style="-fx-text-fill: #00FF00; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <!-- Add Transaction Form -->
+    <VBox spacing="12" style="-fx-background-color: #1e1e1e; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Add New Transaction" style="-fx-text-fill: #00FF00; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <VBox spacing="5">
+                <Label text="Date" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <DatePicker fx:id="datePicker" prefWidth="140"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Type" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <ComboBox fx:id="typeComboBox" promptText="Income/Expense" prefWidth="140"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Category" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <ComboBox fx:id="categoryComboBox" promptText="Select" prefWidth="140" editable="true"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Amount" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <TextField fx:id="amountField" promptText="0.00" prefWidth="120"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Description" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <TextField fx:id="descriptionField" promptText="Description" prefWidth="200"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <CheckBox fx:id="recurringCheckBox" text="Recurring" style="-fx-text-fill: #00FF00; -fx-font-size: 13px;"/>
+            <VBox spacing="5">
+                <Label text="Frequency" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <ComboBox fx:id="recurringFrequencyComboBox" promptText="Select" prefWidth="120" disable="true"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Mood (Optional)" style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px;"/>
+                <ComboBox fx:id="moodComboBox" promptText="Select" prefWidth="120"/>
+            </VBox>
+            <Button text="Add Transaction" onAction="#handleAddTransaction" 
+                    style="-fx-font-size: 15px; -fx-padding: 10 25; -fx-pref-height: 40;">
+                <VBox.margin><Insets top="15"/></VBox.margin>
+            </Button>
+            <Button text="+ Category" onAction="#handleAddCustomCategory"
+                    style="-fx-background-color: #333333; -fx-text-fill: #00FF00; -fx-font-size: 13px; -fx-padding: 10 15; -fx-pref-height: 40;">
+                <VBox.margin><Insets top="15"/></VBox.margin>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <!-- Summary Cards -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #00FF00; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Total Income" style="-fx-text-fill: #AAAAAA; -fx-font-size: 16px;"/>
+            <Label fx:id="totalIncomeLabel" text="0.00" style="-fx-text-fill: #00FF00; -fx-font-size: 24px; -fx-font-weight: bold;">
+                <padding>
+                    <Insets top="5"/>
+                </padding>
+            </Label>
+        </VBox>
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #FF5555; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Total Expenses" style="-fx-text-fill: #AAAAAA; -fx-font-size: 16px;"/>
+            <Label fx:id="totalExpenseLabel" text="0.00" style="-fx-text-fill: #FF5555; -fx-font-size: 24px; -fx-font-weight: bold;">
+                <padding>
+                    <Insets top="5"/>
+                </padding>
+            </Label>
+        </VBox>
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #55AAFF; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Net Balance" style="-fx-text-fill: #AAAAAA; -fx-font-size: 16px;"/>
+            <Label fx:id="netValueLabel" text="0.00" style="-fx-text-fill: #55AAFF; -fx-font-size: 24px; -fx-font-weight: bold;">
+                <padding>
+                    <Insets top="5"/>
+                </padding>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <!-- Charts Row -->
+    <HBox spacing="20" VBox.vgrow="SOMETIMES" prefHeight="300">
+        <PieChart fx:id="spendingPieChart" HBox.hgrow="ALWAYS" style="-fx-background-color: #212121; -fx-background-radius: 10;"/>
+        <LineChart fx:id="balanceOverTimeChart" HBox.hgrow="ALWAYS" style="-fx-background-color: #212121; -fx-background-radius: 10;">
+            <xAxis>
+                <CategoryAxis side="BOTTOM" label="Date" style="-fx-tick-label-fill: #AAAAAA;"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis side="LEFT" label="Balance ($)" style="-fx-tick-label-fill: #AAAAAA;"/>
+            </yAxis>
+        </LineChart>
+    </HBox>
+
+    <!-- Transactions Section -->
+    <Label text="Recent Transactions" style="-fx-text-fill: #00FF00; -fx-font-size: 22px; -fx-font-weight: bold;">
+        <padding>
+            <Insets top="10"/>
+        </padding>
+    </Label>
+
+    <!-- Filters -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search transactions..." style="-fx-pref-width: 250px; -fx-font-size: 14px;" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterTypeComboBox" promptText="Type" style="-fx-pref-width: 120px; -fx-font-size: 14px;"/>
+        <ComboBox fx:id="filterCategoryComboBox" promptText="Category" style="-fx-pref-width: 150px; -fx-font-size: 14px;"/>
+        <ComboBox fx:id="sortComboBox" promptText="Sort by" style="-fx-pref-width: 180px; -fx-font-size: 14px;"/>
+    </HBox>
+
+    <!-- Transactions Table -->
+    <TableView fx:id="transactionsTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 14px;">
+        <columns>
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="120"/>
+            <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
+            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="130"/>
+            <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="250"/>
+        </columns>
+    </TableView>
+
+</VBox>

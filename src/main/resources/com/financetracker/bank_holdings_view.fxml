@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: #2a2a2a; -fx-padding: 20;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financetracker.BankHoldingsController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Bank Holdings &amp; Interest Calculator" style="-fx-text-fill: #00FF00; -fx-font-size: 28px; -fx-font-weight: bold;" />
+
+    <!-- Summary Cards -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #00FF00; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Total Bank Holdings" style="-fx-text-fill: #AAAAAA; -fx-font-size: 14px;"/>
+            <Label fx:id="totalBankHoldingsLabel" text="0.00" style="-fx-text-fill: #00FF00; -fx-font-size: 22px; -fx-font-weight: bold;">
+                <padding><Insets top="5"/></padding>
+            </Label>
+        </VBox>
+        
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #55AAFF; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Total Interest Earned" style="-fx-text-fill: #AAAAAA; -fx-font-size: 14px;"/>
+            <Label fx:id="totalInterestLabel" text="0.00" style="-fx-text-fill: #55AAFF; -fx-font-size: 22px; -fx-font-weight: bold;">
+                <padding><Insets top="5"/></padding>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <!-- Holdings Table -->
+    <TableView fx:id="holdingsTable" VBox.vgrow="SOMETIMES" style="-fx-font-size: 14px;" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="accountTypeColumn" text="Account Type" prefWidth="150"/>
+            <TableColumn fx:id="principalColumn" text="Principal" prefWidth="120"/>
+            <TableColumn fx:id="rateColumn" text="Rate (%)" prefWidth="100"/>
+            <TableColumn fx:id="startDateColumn" text="Start Date" prefWidth="120"/>
+            <TableColumn fx:id="currentValueColumn" text="Current Value" prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <!-- Chart -->
+    <BarChart fx:id="holdingsBarChart" VBox.vgrow="SOMETIMES" style="-fx-background-color: #212121; -fx-background-radius: 10;" prefHeight="250">
+        <xAxis>
+            <CategoryAxis side="BOTTOM" label="Account Type"/>
+        </xAxis>
+        <yAxis>
+            <NumberAxis side="LEFT" label="Value ($)"/>
+        </yAxis>
+    </BarChart>
+
+    <!-- Add New Holding Form -->
+    <HBox spacing="15" alignment="CENTER" style="-fx-background-color: #1e1e1e; -fx-padding: 20; -fx-background-radius: 10;">
+        <VBox spacing="5">
+            <Label text="Account Type" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <ComboBox fx:id="accountTypeComboBox" promptText="Select" prefWidth="150"/>
+        </VBox>
+        
+        <VBox spacing="5">
+            <Label text="Principal ($)" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <TextField fx:id="principalField" promptText="10000" prefWidth="120"/>
+        </VBox>
+        
+        <VBox spacing="5">
+            <Label text="Interest Rate (%)" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <TextField fx:id="rateField" promptText="3.5" prefWidth="120"/>
+        </VBox>
+        
+        <VBox spacing="5">
+            <Label text="Start Date" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <DatePicker fx:id="startDatePicker" prefWidth="150"/>
+        </VBox>
+        
+        <Button text="Add Holding" onAction="#handleAddHolding" style="-fx-font-size: 15px; -fx-padding: 10 20;" VBox.vgrow="NEVER">
+            <VBox.margin><Insets top="20"/></VBox.margin>
+        </Button>
+    </HBox>
+
+    <!-- Interest Calculators -->
+    <HBox spacing="20">
+        <!-- Simple Interest Calculator -->
+        <VBox spacing="10" style="-fx-background-color: #1e1e1e; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Simple Interest Calculator" style="-fx-text-fill: #00FF00; -fx-font-size: 16px; -fx-font-weight: bold;" />
+            <TextField fx:id="siPrincipalField" promptText="Principal ($)"/>
+            <TextField fx:id="siRateField" promptText="Rate (%)"/>
+            <TextField fx:id="siTimeField" promptText="Time (Years)"/>
+            <Button onAction="#calculateSimpleInterest" text="Calculate" maxWidth="Infinity"/>
+            <Label fx:id="siResultLabel" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;" wrapText="true"/>
+        </VBox>
+
+        <!-- Compound Interest Calculator -->
+        <VBox spacing="10" style="-fx-background-color: #1e1e1e; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Compound Interest Calculator" style="-fx-text-fill: #00FF00; -fx-font-size: 16px; -fx-font-weight: bold;" />
+            <TextField fx:id="ciPrincipalField" promptText="Principal ($)"/>
+            <TextField fx:id="ciRateField" promptText="Rate (%)"/>
+            <TextField fx:id="ciTimeField" promptText="Time (Years)"/>
+            <TextField fx:id="ciNField" promptText="Compounds/Year (e.g., 12)"/>
+            <Button onAction="#calculateCompoundInterest" text="Calculate" maxWidth="Infinity"/>
+            <Label fx:id="ciResultLabel" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;" wrapText="true"/>
+        </VBox>
+    </HBox>
+
+</VBox>

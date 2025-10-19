@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #2a2a2a; -fx-padding: 20;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.financetracker.ProjectionsController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Holdings Projections" style="-fx-text-fill: #00FF00; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <!-- Current Stats -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #00FF00; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Current Holdings" style="-fx-text-fill: #AAAAAA; -fx-font-size: 14px;"/>
+            <Label fx:id="currentHoldingsLabel" text="0.00" style="-fx-text-fill: #00FF00; -fx-font-size: 22px; -fx-font-weight: bold;">
+                <padding><Insets top="5"/></padding>
+            </Label>
+        </VBox>
+        
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #55AAFF; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Projected Value" style="-fx-text-fill: #AAAAAA; -fx-font-size: 14px;"/>
+            <Label fx:id="projectedValueLabel" text="0.00" style="-fx-text-fill: #55AAFF; -fx-font-size: 22px; -fx-font-weight: bold;">
+                <padding><Insets top="5"/></padding>
+            </Label>
+        </VBox>
+
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #FFAA00; -fx-border-radius: 10; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <Label text="Net Monthly Cashflow" style="-fx-text-fill: #AAAAAA; -fx-font-size: 14px;"/>
+            <Label fx:id="netMonthlyCashflowLabel" text="0.00" style="-fx-text-fill: #FFAA00; -fx-font-size: 22px; -fx-font-weight: bold;">
+                <padding><Insets top="5"/></padding>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <!-- Historical Stats -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Avg Monthly Income" style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px;"/>
+            <Label fx:id="avgMonthlyIncomeLabel" text="0.00" style="-fx-text-fill: #00FF00; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </VBox>
+        
+        <VBox style="-fx-background-color: #212121; -fx-padding: 15; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Avg Monthly Expense" style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px;"/>
+            <Label fx:id="avgMonthlyExpenseLabel" text="0.00" style="-fx-text-fill: #FF5555; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Input Parameters -->
+    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #1e1e1e; -fx-padding: 20; -fx-background-radius: 10;">
+        <VBox spacing="5">
+            <Label text="Monthly Income ($)" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <TextField fx:id="monthlyIncomeField" promptText="5000" prefWidth="120"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Savings Rate (%)" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <TextField fx:id="savingsRateField" promptText="15" prefWidth="120"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Investment Return (%)" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <TextField fx:id="investmentReturnField" promptText="7" prefWidth="120"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Time Horizon" style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px;"/>
+            <ComboBox fx:id="timeHorizonComboBox" prefWidth="150"/>
+        </VBox>
+
+        <Button text="Generate Projection" onAction="#handleGenerateProjection" 
+                style="-fx-font-size: 15px; -fx-padding: 10 20; -fx-pref-height: 40;" VBox.vgrow="NEVER">
+            <VBox.margin><Insets top="20"/></VBox.margin>
+        </Button>
+    </HBox>
+
+    <!-- Projection Chart -->
+    <LineChart fx:id="projectionChart" VBox.vgrow="ALWAYS" style="-fx-background-color: #212121; -fx-background-radius: 10;" prefHeight="400">
+        <xAxis>
+            <CategoryAxis side="BOTTOM" label="Date" style="-fx-tick-label-fill: #AAAAAA;"/>
+        </xAxis>
+        <yAxis>
+            <NumberAxis side="LEFT" label="Holdings Value ($)" style="-fx-tick-label-fill: #AAAAAA;"/>
+        </yAxis>
+    </LineChart>
+
+    <Label text="Projection assumes consistent monthly savings from (income - average expenses), compounded with selected investment return rate." 
+           style="-fx-text-fill: #888888; -fx-font-size: 13px; -fx-wrap-text: true;" wrapText="true"/>
+
+</VBox>
